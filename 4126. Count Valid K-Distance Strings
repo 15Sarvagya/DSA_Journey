@@ -1,0 +1,11 @@
+class Solution:
+    def countValidStrings(self, n: int, k: int) -> int:
+        prod=1
+        mod=10**9 + 7
+        for i in range(k):
+            prod*=26
+            prod %= mod
+        for j in range(n-k):
+            prod*=25
+            prod %= mod
+        return prod
