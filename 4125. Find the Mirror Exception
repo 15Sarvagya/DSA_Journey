@@ -1,0 +1,14 @@
+class Solution:
+    def findMirrorException(self, nums: list[int]) -> int:
+        x=set(nums)
+        count=0
+        for num in nums:
+            org=num
+            rev=0
+            while(num):
+                last=num%10
+                rev=rev*10+last
+                num=num//10
+            if rev not in x:
+                return org
+        return -1
