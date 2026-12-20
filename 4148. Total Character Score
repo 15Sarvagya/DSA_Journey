@@ -1,0 +1,12 @@
+class Solution:
+    def calculateScore(self, word: str, chars: str, limits: list[int]) -> int:
+        hash={}
+        for w in word:
+            hash[w]=hash.get(w,0)+1
+        Earn=0
+        for i in range(len(limits)):
+           ch=chars[i]
+           if ch in hash:
+                Earn += min(hash[ch], limits[i])
+        return Earn
+                
