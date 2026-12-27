@@ -1,0 +1,14 @@
+class Solution:
+    def maxLevel(self, x: int, fastRate: int, slowRate: int, t: int) -> int:
+        while t>0 and x<100:
+            if x<70 and t-fastRate>=0:
+                x+=1
+                t-=fastRate
+            elif  (x>=70 and t-slowRate>=0):
+                x+=1
+                t-=slowRate
+            else:
+                break
+        return x
+            
+            
