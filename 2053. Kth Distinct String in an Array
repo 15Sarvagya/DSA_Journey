@@ -1,0 +1,13 @@
+class Solution:
+    def kthDistinct(self, arr: list[str], k: int) -> str:
+        hash={}
+        for ch in arr:
+            hash[ch] = hash.get(ch,0)+1
+        array=[]
+        for key,value in hash.items():
+            if value==1:
+                array.append(key)
+        if len(array)<k:
+            return ""
+        else:
+            return array[k-1]
