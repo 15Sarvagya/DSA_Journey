@@ -1,0 +1,8 @@
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        hash={}
+        for i,num in enumerate(nums):
+            x=target-num
+            if x in hash:
+                return [hash[x],i]
+            hash[num]=i
