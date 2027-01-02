@@ -1,0 +1,17 @@
+class Solution:
+    def secondHighest(self, s: str) -> int:
+        largest= float("-inf")
+        slargest = float("-inf")
+        for ch in s:
+            if ch.isdigit():
+                ch=int(ch)
+                if ch>largest:
+                    slargest=largest
+                    largest=ch
+                if ch<largest and ch>slargest:
+                    slargest=ch
+        if slargest>=0:
+            return slargest
+        return -1
+        
+        
